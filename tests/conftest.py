@@ -1,10 +1,22 @@
 """Fixtures for the cookiecutter template tests."""
 
+import os
 import pathlib
 import subprocess
 import typing
+import venv
 
 import pytest
+
+
+@pytest.fixture(scope="function")  # noqa: PT003
+def test_venv(tmp_path: pathlib.Path) -> pathlib.Path:
+    """Create an isolated virtual environment for tests."""
+    environment = tmp_path / "venv"
+    venv.create(environment, with_pip=True)
+    # Handle Windows environments as an exception that uses Scripts
+    # instead of bin
+    return environment / ("Scripts" if os.name == "nt" else "bin")
 
 
 @pytest.fixture(scope="function")  # noqa: PT003
