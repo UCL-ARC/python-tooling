@@ -43,14 +43,14 @@ def test_package_generation(
 
 def test_pip_installable(
     generate_package: typing.Callable,
-    test_venv: pathlib.Path,
+    temp_venv: pathlib.Path,
 ) -> None:
     """Test generated package is pip installable."""
     _, test_project_dir = generate_package()
     # Try to install package in virtual environment with pip
     pipinstall = subprocess.run(  # noqa: S603
         [
-            pathlib.Path(test_venv) / "python",
+            pathlib.Path(temp_venv) / "python",
             "-m",
             "pip",
             "install",
@@ -67,19 +67,19 @@ def test_pip_installable(
 
 def test_uv_installable(
     generate_package: typing.Callable,
-    test_venv: pathlib.Path,
+    temp_venv: pathlib.Path,
 ) -> None:
     """Test generated package is uv installable."""
     _, test_project_dir = generate_package()
     # Try to install uv in the virtual environment
     subprocess.run(  # noqa: S603
-        [pathlib.Path(test_venv) / "python", "-m", "pip", "install", "uv", "--upgrade"],
+        [pathlib.Path(temp_venv) / "python", "-m", "pip", "install", "uv", "--upgrade"],
         capture_output=True,
         check=False,
     )
     # Try to install the package in virtual environment with uv
     uvsync = subprocess.run(  # noqa: S603
-        [pathlib.Path(test_venv) / "uv", "sync"],
+        [pathlib.Path(temp_venv) / "uv", "sync"],
         cwd=test_project_dir,
         capture_output=True,
         check=False,
@@ -111,7 +111,7 @@ def test_optional_funder(
 
 
 def test_docs_build(
-    test_venv: pathlib.Path,
+    temp_venv: pathlib.Path,
     generate_package: typing.Callable,
 ) -> None:
     """Test documentation build from package created from template."""
@@ -119,7 +119,7 @@ def test_docs_build(
     # Tox install
     subprocess.run(  # noqa: S603
         [
-            pathlib.Path(test_venv) / "python",
+            pathlib.Path(temp_venv) / "python",
             "-m",
             "pip",
             "install",
@@ -130,7 +130,7 @@ def test_docs_build(
     )
     tox_docs_process = subprocess.run(  # noqa: S603
         [
-            pathlib.Path(test_venv) / "tox",
+            pathlib.Path(temp_venv) / "tox",
             "-e",
             "docs",
         ],

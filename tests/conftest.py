@@ -10,8 +10,8 @@ import pytest
 
 
 @pytest.fixture(scope="function")  # noqa: PT003
-def test_venv(tmp_path: pathlib.Path) -> pathlib.Path:
-    """Create an isolated virtual environment for tests."""
+def temp_venv(tmp_path: pathlib.Path) -> pathlib.Path:
+    """Create a temporary isolated virtual environment for tests."""
     environment = tmp_path / "venv"
     venv.create(environment, with_pip=True)
     # Handle Windows environments as an exception that uses Scripts
