@@ -1,7 +1,6 @@
 [dependency-groups]
 typechecking = [
     "pytest",
-    "pytest-venv",
 ]
 
 [tool.pytest.ini_options]
@@ -61,7 +60,6 @@ env_run_base = {commands = [
 ], deps = [
     "cookiecutter",
     "pytest",
-    "pytest-venv",
 ], description = "Test package creation", skip_install = true}
 gh.python = {"3.11" = [
     "py311",
