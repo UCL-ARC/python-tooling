@@ -349,6 +349,16 @@
       "contributions": [
         "review"
       ]
+    },
+    {
+      "login": "harryjmoss",
+      "name": "Harry Moss",
+      "avatar_url": "https://avatars.githubusercontent.com/u/50363528?v=4",
+      "profile": "http://harryjmoss.com",
+      "contributions": [
+        "code",
+        "test"
+      ]
     }
   ]
 }
