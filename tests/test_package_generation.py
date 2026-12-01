@@ -124,7 +124,6 @@ def test_docs_build(
             "pip",
             "install",
             "tox",
-            "--upgrade",
         ],
         capture_output=True,
         check=False,
